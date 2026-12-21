@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreshFuel QR ordering</title>
+<meta name="claude:search" content="A clickable prototype of a QR ordering screen for a smart fridge inside a gym that sells fresh, very high-protein meals. A visitor browses the menu, sorts by protein or price, opens a meal to see macros, ingredients and dates, and goes through a simulated checkout that unlocks a fridge slot. It looks like a mobile food-ordering app, similar to a vending or kiosk app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1d26);--ink:light-dark(#0b1d26,#eef4f6);--soft:light-dark(#5b6b72,#9fb3bb);
+--deep:#0b3d4f;--deep2:light-dark(#e7f0f3,#12303d);--acc:#ff6a2b;--line:light-dark(#dde6e9,#21404d);--card:light-dark(#ffffff,#0f2833)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.demo{background:var(--acc);color:#1a0b04;font-size:13px;text-align:center;padding:6px 12px;font-weight:600}
+header{background:var(--deep);color:#fff;padding:22px 16px 26px}
+.wrap{max-width:560px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand h1{font-size:34px;font-weight:800}
+.brand h1 b{color:var(--acc)}
+.loc{font-size:14px;opacity:.85;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.stat{background:rgba(255,255,255,.1);border-radius:12px;padding:10px}
+.stat b{display:block;font-family:Archivo;font-size:22px}
+.stat span{font-size:13px;opacity:.85}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#4ade80;margin-right:6px}
+main{padding:18px 16px 120px}
+.sort{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.sort button{background:var(--deep2);color:var(--ink);padding:0 14px;font-size:15px}
+.sort button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.meal{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--card);margin-bottom:12px;width:100%;text-align:left;color:var(--ink);min-height:0}
+.meal svg{width:96px;height:96px}
+.meal h3{font-size:18px}
+.pro{font-family:Archivo;font-weight:800;font-size:30px;color:var(--acc);line-height:1}
+.pro small{font-size:14px;color:var(--soft);font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:6px;flex-wrap:wrap}
+.price{font-weight:600;font-size:17px}
+.left{font-size:13px;color:var(--soft)}
+.tag{font-size:13px;background:var(--deep2);border-radius:20px;padding:2px 9px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--deep);color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.go{background:var(--acc);color:#1a0b04;font-weight:700;padding:0 22px}
+.go:disabled{opacity:.45;cursor:default}
+.sheet{position:fixed;inset:0;background:rgba(5,15,20,.55);display:none;align-items:flex-end;justify-content:center;z-index:5}
+.sheet.on{display:flex}
+.panel{background:var(--bg);color:var(--ink);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px 28px}
+.panel h2{font-size:28px;margin:6px 0 4px}
+.macros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}
+.macros div{background:var(--deep2);border-radius:12px;padding:10px;text-align:center}
+.macros b{display:block;font-family:Archivo;font-size:22px}
+.macros div:first-child{background:var(--acc);color:#1a0b04}
+.nut{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}.nut caption{text-align:left;font-weight:700;padding-bottom:4px}.nut td{padding:6px 0;border-bottom:1px solid var(--line)}.nut td+td{text-align:right;font-weight:600}.nut tr:nth-child(4) td:first-child{padding-left:14px;color:var(--soft)}
+.list{padding-left:18px;margin:6px 0 14px}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px;margin-bottom:16px}
+.dates div{border:1px solid var(--line);border-radius:12px;padding:10px}
+.dates b{display:block}
+.qty{display:flex;align-items:center;gap:12px}
+.qty button{width:44px;background:var(--deep2);color:var(--ink);font-size:22px}
+.full{width:100%;margin-top:10px}
+.ghost{background:var(--deep2);color:var(--ink)}
+.pay{display:grid;gap:10px;margin:16px 0}
+.pay button{background:var(--deep2);color:var(--ink);text-align:left;padding:12px 16px;display:flex;justify-content:space-between}
+.pay button[aria-pressed=true]{outline:3px solid var(--acc)}
+.line{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+.done{text-align:center}
+.slot{font-family:Archivo;font-size:64px;font-weight:800;color:var(--acc)}
+.stamps{display:flex;gap:6px;justify-content:center;margin:12px 0}
+.stamps i{width:22px;height:22px;border-radius:50%;border:2px solid var(--acc)}
+.stamps i.f{background:var(--acc)}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 18px}
+.trust div{font-size:14px;border-left:3px solid var(--acc);padding:4px 10px}
+@media(prefers-reduced-motion:no-preference){.panel{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.4}}}
+</style>
+</head>
+<body>
+<div class="demo">Prototype for user testing. No real payment is taken.</div>
+<header><div class="wrap">
+  <div class="brand"><h1>Fresh<b>Fuel</b></h1><span class="tag" style="background:rgba(255,255,255,.15);color:#fff">Fridge 01</span></div>
+  <div class="loc">Partner gym, reception area · open 24/7</div>
+  <div class="stats">
+    <div class="stat"><b id="temp">3.4°C</b><span><span class="dot"></span>Fridge temp live</span></div>
+    <div class="stat"><b>05:40</b><span>Restocked today</span></div>
+    <div class="stat"><b id="stock">0</b><span>Meals inside</span></div>
+  </div>
+</div></header>
+<main><div class="wrap">
+  <div class="trust">
+    <div>Sealed, made today in a licensed kitchen</div>
+    <div>Removed after 48 hours</div>
+    <div>Every gram of protein counted</div>
+    <div>Scan, pay, take: under 1 minute</div>
+    <div>Microwave beside the fridge: heat in 90 seconds</div>
+    <div>Made and best-before date on every pack</div>
+  </div>
+  <div class="sort" role="group" aria-label="Sort meals">
+    <button id="s-pro" aria-pressed="true">Most protein</button>
+    <button id="s-val" aria-pressed="false">Protein per BHD</button>
+    <button id="s-price" aria-pressed="false">Lowest price</button>
+  </div>
+  <div id="menu"></div>
+  <p class="note">Nutrition values are estimates calculated from our recipes and will be lab-checked before launch. Prices include VAT.</p>
+</div></main>
+<div class="bar"><div class="wrap"><div><b id="ctotal">BHD 0.000</b><div style="font-size:13px;opacity:.85" id="ccount">Cart is empty</div></div><button class="go" id="checkout" disabled>Checkout</button></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="panel" id="panel"></div></div>
+<script>
+{
+const C={chicken:'#f2c48d',rice:'#fbfaf5',green:'#5fae4e',beef:'#8a4a32',oats:'#e9d6ae',berry:'#7a3d8c',wrap:'#e8c27a',pasta:'#f3d36b',tuna:'#d9b8a4',egg:'#fff6d6',yog:'#f7f7f7'};
+const meals=[
+{id:'value',name:'Value Chicken Bowl',price:2.5,p:64,kcal:630,c:60,f:10,fib:3,sug:3,na:550,left:5,parts:['chicken','rice','egg','green'],ing:['200 g grilled chicken breast','100 g egg whites','Basmati rice','Seasonal vegetables','Garlic-herb sauce'],tagline:'Best for students'},
+{id:'mini',name:'Mini Chicken Bowl',price:2.0,p:47,kcal:510,c:52,f:9,fib:3,sug:3,na:450,left:6,parts:['chicken','rice','egg','green'],ing:['150 g grilled chicken breast','60 g egg whites','Basmati rice','Seasonal vegetables','Garlic-herb sauce'],tagline:'Lowest price'},
+{id:'wrap',name:'Chicken Protein Wrap',price:3.2,p:75,kcal:720,c:56,f:19,fib:7,sug:5,na:900,left:6,parts:['wrap','chicken','green','yog'],ing:['250 g grilled chicken breast','Two wholewheat tortillas','Greek yogurt sauce','Lettuce, tomato, cucumber'],tagline:'Eat on the go'},
+{id:'tuna',name:'Tuna Protein Pasta',price:3.2,p:72,kcal:660,c:68,f:9,fib:4,sug:5,na:750,left:3,parts:['pasta','tuna','green','yog'],ing:['200 g tuna','Penne pasta','Greek yogurt dressing','Peppers and sweetcorn'],tagline:'No chicken today?'},
+{id:'power',name:'Chicken Power Bowl',price:3.5,p:89,kcal:805,c:70,f:14,fib:3,sug:5,na:650,left:6,parts:['chicken','chicken','rice','green'],ing:['320 g grilled chicken breast','Basmati rice','Greek yogurt sauce','Seasonal vegetables'],tagline:'Most protein'},
+{id:'grill',name:'Mixed Grill Beast Bowl',price:3.9,p:84,kcal:830,c:67,f:24,fib:3,sug:3,na:700,left:2,parts:['beef','chicken','egg','rice'],ing:['150 g lean beef','150 g chicken breast','100 g egg whites','Rice and vegetables'],tagline:'Heavy training days'}];
+let S=window.claude?.hot?.data||{};
+let state={sort:S.sort||'pro',cart:S.cart||{},view:S.view||null,payMethod:S.payMethod||'apple',order:S.order||null};
+window.claude?.hot?.snapshot?.(()=>state);
+const $=i=>document.getElementById(i);
+const bhd=n=>'BHD '+n.toFixed(3);
+const bowl=m=>{const seg=m.parts.map((k,i)=>{const a=i*Math.PI/2-Math.PI/4,b=a+Math.PI/2,r=36,x1=48+r*Math.cos(a),y1=48+r*Math.sin(a),x2=48+r*Math.cos(b),y2=48+r*Math.sin(b);return `<path d="M48 48L${x1.toFixed(1)} ${y1.toFixed(1)}A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}Z" fill="${C[k]}" stroke="#0b3d4f" stroke-width="1"/>`}).join('');return `<svg viewBox="0 0 96 96" aria-hidden="true"><rect x="4" y="4" width="88" height="88" rx="18" fill="#0b3d4f"/>${seg}<circle cx="48" cy="48" r="36" fill="none" stroke="#fff" stroke-width="3"/></svg>`};
+function sorted(){const a=[...meals];if(state.sort==='pro')a.sort((x,y)=>y.p-x.p);if(state.sort==='val')a.sort((x,y)=>y.p/y.price-x.p/x.price);if(state.sort==='price')a.sort((x,y)=>x.price-y.price);return a}
+function render(){
+ $('menu').innerHTML=sorted().map(m=>`<button class="meal" data-id="${m.id}" aria-label="${m.name}, ${m.p} grams protein, ${bhd(m.price)}">${bowl(m)}<div><h3>${m.name}</h3><div class="row"><span class="pro">${m.p} g <small>protein</small></span><span class="price">${bhd(m.price)}</span></div><div class="row"><span class="left">${m.kcal} kcal · C ${m.c} g · F ${m.f} g · fibre ${m.fib} g</span><span class="tag">${state.cart[m.id]?state.cart[m.id]+' in cart':m.left+' left'}</span></div></div></button>`).join('');
+ for(const k of ['pro','val','price'])$('s-'+k).setAttribute('aria-pressed',state.sort===k);
+ $('stock').textContent=meals.reduce((s,m)=>s+m.left,0);
+ const n=Object.values(state.cart).reduce((a,b)=>a+b,0),t=total();
+ $('ctotal').textContent=bhd(t);$('ccount').textContent=n?`${n} meal${n>1?'s':''}, ${meals.reduce((s,m)=>s+(state.cart[m.id]||0)*m.p,0)} g protein`:'Cart is empty';
+ $('checkout').disabled=!n;
+ sheet();
+}
+const total=()=>meals.reduce((s,m)=>s+(state.cart[m.id]||0)*m.price,0);
+function today(){const d=new Date();return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}
+function plus(days){const d=new Date();d.setDate(d.getDate()+days);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}
+function sheet(){
+ const sh=$('sheet'),p=$('panel');
+ if(!state.view){sh.classList.remove('on');return}
+ sh.classList.add('on');
+ if(state.view.startsWith('meal:')){const m=meals.find(x=>x.id===state.view.slice(5)),q=state.cart[m.id]||0;
+  p.innerHTML=`<span class="tag">${m.tagline}</span><h2>${m.name}</h2><div class="price">${bhd(m.price)}</div>
+  <div class="macros"><div><b>${m.p} g</b>protein</div><div><b>${m.kcal}</b>kcal</div><div><b>${m.c} g</b>carbs</div><div><b>${m.f} g</b>fat</div></div>
+  <table class="nut"><caption>Nutrition per meal</caption>${[['Energy',m.kcal+' kcal'],['Protein',m.p+' g'],['Carbohydrates',m.c+' g'],['of which sugars',m.sug+' g'],['Fibre',m.fib+' g'],['Fat',m.f+' g'],['Sodium',m.na+' mg']].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>
+  <p class="note" style="margin-top:0">Eat cold or heat for 90 seconds in the microwave beside the fridge.</p>
+  <b>Ingredients</b><ul class="list">${m.ing.map(i=>`<li>${i}</li>`).join('')}</ul>
+  <div class="dates"><div><b>Made</b>${today()}, 04:30</div><div><b>Best before</b>${plus(2)}, 04:30</div></div>
+  <div class="row"><div class="qty"><button id="minus" aria-label="Remove one">−</button><b>${q}</b><button id="add" aria-label="Add one" ${q>=m.left?'disabled':''}>+</button></div><span class="left">${m.left} left in this fridge</span></div>
+  <button class="go full" id="close">${q?'Done':'Back to menu'}</button>`;
+  $('add').onclick=()=>{state.cart[m.id]=q+1;render()};$('minus').onclick=()=>{if(q>1)state.cart[m.id]=q-1;else delete state.cart[m.id];render()};$('close').onclick=()=>{state.view=null;render()};}
+ else if(state.view==='pay'){const methods=[['apple','Apple Pay'],['benefit','BenefitPay'],['card','Debit or credit card']];
+  p.innerHTML=`<h2>Checkout</h2>${meals.filter(m=>state.cart[m.id]).map(m=>`<div class="line"><span>${state.cart[m.id]} × ${m.name}</span><span>${bhd(m.price*state.cart[m.id])}</span></div>`).join('')}
+  <div class="line"><b>Total incl. VAT</b><b>${bhd(total())}</b></div>
+  <div class="pay" role="group" aria-label="Payment method">${methods.map(([k,l])=>`<button data-pay="${k}" aria-pressed="${state.payMethod===k}"><span>${l}</span><span>${state.payMethod===k?'Selected':''}</span></button>`).join('')}</div>
+  <button class="go full" id="paynow">Pay ${bhd(total())} (demo)</button><button class="ghost full" id="back">Back</button>
+  <p class="note">Demo only: nothing is charged and no card details are asked for.</p>`;
+  p.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{state.payMethod=b.dataset.pay;render()});
+  $('back').onclick=()=>{state.view=null;render()};
+  $('paynow').onclick=()=>{const items=meals.filter(m=>state.cart[m.id]);items.forEach(m=>m.left-=state.cart[m.id]);state.order={n:items.reduce((s,m)=>s+state.cart[m.id],0),p:items.reduce((s,m)=>s+state.cart[m.id]*m.p,0),slot:'B'+(2+Math.floor(Math.random()*5)),t:total()};state.cart={};state.view='done';render()};}
+ else if(state.view==='done'){const o=state.order||{n:1,p:0,slot:'B3',t:0},st=Math.min(o.n,10);
+  p.innerHTML=`<div class="done"><h2>Paid. Door unlocked.</h2><p>Take your meal from slot</p><div class="slot">${o.slot}</div>
+  <p>${o.n} meal${o.n>1?'s':''} · <b>${o.p} g protein</b> · ${bhd(o.t)}</p>
+  <b>Loyalty card</b><div class="stamps">${Array.from({length:10},(_,i)=>`<i class="${i<st?'f':''}"></i>`).join('')}</div><p class="note">Every 10th meal is free.</p>
+  <button class="go full" id="again">Back to menu</button></div>`;
+  $('again').onclick=()=>{state.view=null;render()};}
+}
+$('menu').addEventListener('click',e=>{const b=e.target.closest('.meal');if(b){state.view='meal:'+b.dataset.id;render()}});
+for(const k of ['pro','val','price'])$('s-'+k).onclick=()=>{state.sort=k;render()};
+$('checkout').onclick=()=>{state.view='pay';render()};
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet'){state.view=null;render()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&state.view){state.view=null;render()}});
+setInterval(()=>{$('temp').textContent=(3.1+Math.random()*0.6).toFixed(1)+'°C'},4000);
+render();
+}
+</script>
+</body>
+</html>
