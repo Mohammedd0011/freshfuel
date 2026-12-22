@@ -85,7 +85,7 @@ main{padding:18px 16px 120px}
   <div class="brand"><h1>Fresh<b>Fuel</b></h1><span class="tag" style="background:rgba(255,255,255,.15);color:#fff">Fridge 01</span></div>
   <div class="loc">Partner gym, reception area · open 24/7</div>
   <div class="stats">
-    <div class="stat"><b id="temp">3.4°C</b><span><span class="dot"></span>Fridge temp live</span></div>
+    <div class="stat"><b id="temp">3.4°C</b><span><span class="dot"></span>Fridge temp (demo)</span></div>
     <div class="stat"><b>5:40 AM</b><span>Restocked today</span></div>
     <div class="stat"><b id="stock">0</b><span>Meals inside</span></div>
   </div>
@@ -113,13 +113,13 @@ main{padding:18px 16px 120px}
 {
 const C={chicken:'#f2c48d',rice:'#fbfaf5',green:'#5fae4e',beef:'#8a4a32',oats:'#e9d6ae',berry:'#7a3d8c',wrap:'#e8c27a',pasta:'#f3d36b',tuna:'#d9b8a4',egg:'#fff6d6',yog:'#f7f7f7'};
 const meals=[
-{id:'value',name:'Value Chicken Bowl',price:2.5,p:64,kcal:630,c:60,f:10,fib:3,sug:3,na:550,left:5,parts:['chicken','rice','egg','green'],ing:['200 g grilled chicken breast','100 g egg whites','Basmati rice','Seasonal vegetables','Garlic-herb sauce'],tagline:'Best for students'},
-{id:'mini',name:'Mini Chicken Bowl',price:2.0,p:47,kcal:510,c:52,f:9,fib:3,sug:3,na:450,left:6,parts:['chicken','rice','egg','green'],ing:['150 g grilled chicken breast','60 g egg whites','Basmati rice','Seasonal vegetables','Garlic-herb sauce'],tagline:'Lowest price'},
-{id:'wrap',name:'Chicken Protein Wrap',price:3.2,p:75,kcal:720,c:56,f:19,fib:7,sug:5,na:900,left:6,parts:['wrap','chicken','green','yog'],ing:['250 g grilled chicken breast','Two wholewheat tortillas','Greek yogurt sauce','Lettuce, tomato, cucumber'],tagline:'Eat on the go'},
-{id:'tuna',name:'Tuna Protein Pasta',price:3.2,p:72,kcal:660,c:68,f:9,fib:4,sug:5,na:750,left:3,parts:['pasta','tuna','green','yog'],ing:['200 g tuna','Penne pasta','Greek yogurt dressing','Peppers and sweetcorn'],tagline:'No chicken today?'},
-{id:'power',name:'Chicken Power Bowl',price:3.5,p:89,kcal:805,c:70,f:14,fib:3,sug:5,na:650,left:6,parts:['chicken','chicken','rice','green'],ing:['320 g grilled chicken breast','Basmati rice','Greek yogurt sauce','Seasonal vegetables'],tagline:'Most protein'},
+{id:'value',name:'Value Chicken Bowl',price:2.5,p:62,kcal:710,c:74,f:15,fib:8,sug:3,na:470,left:5,parts:['chicken','rice','green','rice'],ing:['200 g grilled chicken breast','Red lentils cooked into basmati rice','Seasonal vegetables','Garlic-herb sauce'],tagline:'Best for students'},
+{id:'mini',name:'Mini Chicken Bowl',price:2.0,p:47,kcal:590,c:64,f:13,fib:6,sug:2,na:430,left:6,parts:['chicken','rice','green','rice'],ing:['150 g grilled chicken breast','Red lentils cooked into basmati rice','Seasonal vegetables','Garlic-herb sauce'],tagline:'Lowest price'},
+{id:'wrap',name:'Chicken Protein Wrap',price:3.2,p:74,kcal:850,c:68,f:24,fib:16,sug:9,na:1050,left:6,parts:['wrap','chicken','green','yog'],ing:['230 g grilled chicken breast','Two wholewheat tortillas','Chickpea hummus and Greek yogurt sauce','Lettuce, tomato, cucumber'],tagline:'Eat on the go'},
+{id:'tuna',name:'Tuna Protein Pasta',price:3.2,p:69,kcal:790,c:85,f:15,fib:8,sug:5,na:620,left:3,parts:['pasta','tuna','green','yog'],ing:['60 g tuna and 150 g grilled chicken','Pasta','Tomato and red lentil sauce','Peppers and sweetcorn'],tagline:'Pasta day'},
+{id:'power',name:'Chicken Power Bowl',price:3.5,p:88,kcal:880,c:83,f:17,fib:8,sug:4,na:540,left:6,parts:['chicken','chicken','rice','green'],ing:['300 g grilled chicken breast','Basmati rice with red lentils','Greek yogurt sauce','Seasonal vegetables'],tagline:'Best protein per BHD'},
 {id:'shake',name:'Chocolate Protein Shake (bottle)',price:1.2,p:32,kcal:205,c:15,f:2,fib:1,sug:13,na:200,left:8,parts:['beef','yog','beef','yog'],ing:['Ready-to-drink, sealed 330 ml bottle from a licensed supplier','Milk protein and whey','Skimmed milk, cocoa'],tagline:'Add-on drink',drink:true},
-{id:'grill',name:'Mixed Grill Beast Bowl',price:3.9,p:84,kcal:830,c:67,f:24,fib:3,sug:3,na:700,left:2,parts:['beef','chicken','egg','rice'],ing:['150 g lean beef','150 g chicken breast','100 g egg whites','Rice and vegetables'],tagline:'Heavy training days'}];
+{id:'grill',name:'Mixed Grill Beast Bowl',price:3.9,p:96,kcal:1010,c:74,f:31,fib:8,sug:3,na:690,left:2,parts:['beef','chicken','egg','rice'],ing:['120 g lean beef','180 g grilled chicken breast','2 whole eggs','Rice with red lentils and vegetables'],tagline:'Heavy training days'}];
 let S=window.claude?.hot?.data||{};
 let state={sort:S.sort||'pro',cart:S.cart||{},view:S.view||null,payMethod:S.payMethod||'apple',order:S.order||null};
 window.claude?.hot?.snapshot?.(()=>state);
