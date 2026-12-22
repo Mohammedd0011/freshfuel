@@ -118,7 +118,7 @@ const meals=[
 {id:'wrap',name:'Chicken Protein Wrap',price:3.2,p:75,kcal:720,c:56,f:19,fib:7,sug:5,na:900,left:6,parts:['wrap','chicken','green','yog'],ing:['250 g grilled chicken breast','Two wholewheat tortillas','Greek yogurt sauce','Lettuce, tomato, cucumber'],tagline:'Eat on the go'},
 {id:'tuna',name:'Tuna Protein Pasta',price:3.2,p:72,kcal:660,c:68,f:9,fib:4,sug:5,na:750,left:3,parts:['pasta','tuna','green','yog'],ing:['200 g tuna','Penne pasta','Greek yogurt dressing','Peppers and sweetcorn'],tagline:'No chicken today?'},
 {id:'power',name:'Chicken Power Bowl',price:3.5,p:89,kcal:805,c:70,f:14,fib:3,sug:5,na:650,left:6,parts:['chicken','chicken','rice','green'],ing:['320 g grilled chicken breast','Basmati rice','Greek yogurt sauce','Seasonal vegetables'],tagline:'Most protein'},
-{id:'shake',name:'Chocolate Protein Shake',price:1.2,p:32,kcal:205,c:15,f:2,fib:1,sug:13,na:200,left:8,parts:['beef','yog','beef','yog'],ing:['30 g whey protein','250 ml skimmed milk','Cocoa'],tagline:'Add-on drink'},
+{id:'shake',name:'Chocolate Protein Shake (bottle)',price:1.2,p:32,kcal:205,c:15,f:2,fib:1,sug:13,na:200,left:8,parts:['beef','yog','beef','yog'],ing:['Ready-to-drink, sealed 330 ml bottle from a licensed supplier','Milk protein and whey','Skimmed milk, cocoa'],tagline:'Add-on drink',drink:true},
 {id:'grill',name:'Mixed Grill Beast Bowl',price:3.9,p:84,kcal:830,c:67,f:24,fib:3,sug:3,na:700,left:2,parts:['beef','chicken','egg','rice'],ing:['150 g lean beef','150 g chicken breast','100 g egg whites','Rice and vegetables'],tagline:'Heavy training days'}];
 let S=window.claude?.hot?.data||{};
 let state={sort:S.sort||'pro',cart:S.cart||{},view:S.view||null,payMethod:S.payMethod||'apple',order:S.order||null};
@@ -146,8 +146,8 @@ function sheet(){
  if(state.view.startsWith('meal:')){const m=meals.find(x=>x.id===state.view.slice(5)),q=state.cart[m.id]||0;
   p.innerHTML=`<button class="ghost back" id="back1">← Back to menu</button><span class="tag">${m.tagline}</span><h2>${m.name}</h2><div class="price">${bhd(m.price)}</div>
   <div class="macros"><div><b>${m.p} g</b>protein</div><div><b>${m.kcal}</b>kcal</div><div><b>${m.c} g</b>carbs</div><div><b>${m.f} g</b>fat</div></div>
-  <table class="nut"><caption>Nutrition per meal</caption>${[['Energy',m.kcal+' kcal'],['Protein',m.p+' g'],['Carbohydrates',m.c+' g'],['of which sugars',m.sug+' g'],['Fibre',m.fib+' g'],['Fat',m.f+' g'],['Sodium',m.na+' mg']].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>
-  <p class="note" style="margin-top:0">Eat cold or heat for 90 seconds in the microwave beside the fridge.</p>
+  <table class="nut"><caption>Nutrition per ${m.drink?'bottle':'meal'}</caption>${[['Energy',m.kcal+' kcal'],['Protein',m.p+' g'],['Carbohydrates',m.c+' g'],['of which sugars',m.sug+' g'],['Fibre',m.fib+' g'],['Fat',m.f+' g'],['Sodium',m.na+' mg']].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>
+  <p class="note" style="margin-top:0">${m.drink?'Sealed bottle, kept chilled in the fridge. Do not heat.':'Eat cold or heat for 90 seconds in the microwave beside the fridge.'}</p>
   <b>Ingredients</b><ul class="list">${m.ing.map(i=>`<li>${i}</li>`).join('')}</ul>
   <div class="dates"><div><b>Made</b>${today()}, 4:30 AM</div><div><b>Best before</b>${plus(2)}, 4:30 AM</div></div>
   <div class="row"><div class="qty"><button id="minus" aria-label="Remove one">−</button><b>${q}</b><button id="add" aria-label="Add one" ${q>=m.left?'disabled':''}>+</button></div><span class="left">${m.left} left in this fridge</span></div>
