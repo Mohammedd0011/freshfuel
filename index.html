@@ -41,6 +41,7 @@ main{padding:18px 16px 120px}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:6px;flex-wrap:wrap}
 .price{font-weight:600;font-size:17px}
 .left{font-size:13px;color:var(--soft)}
+.lt{display:inline-block;font-size:12px;font-weight:600;border-radius:20px;padding:1px 8px;margin:2px 0 4px;background:#fff1e6;color:#8a3a10}.lt.free{background:#e6f4ea;color:#1d5e33}
 .tag{font-size:13px;background:var(--deep2);border-radius:20px;padding:2px 9px}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--deep);color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
 .bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -113,13 +114,13 @@ main{padding:18px 16px 120px}
 {
 const C={chicken:'#f2c48d',rice:'#fbfaf5',green:'#5fae4e',beef:'#8a4a32',oats:'#e9d6ae',berry:'#7a3d8c',wrap:'#e8c27a',pasta:'#f3d36b',tuna:'#d9b8a4',egg:'#fff6d6',yog:'#f7f7f7'};
 const meals=[
-{id:'value',name:'Value Chicken Bowl',price:2.5,p:62,kcal:710,c:74,f:15,fib:8,sug:3,na:470,left:5,parts:['chicken','rice','green','rice'],ing:['200 g grilled chicken breast','Red lentils cooked into basmati rice','Seasonal vegetables','Garlic-herb sauce'],tagline:'Best for students'},
-{id:'mini',name:'Mini Chicken Bowl',price:2.0,p:47,kcal:590,c:64,f:13,fib:6,sug:2,na:430,left:6,parts:['chicken','rice','green','rice'],ing:['150 g grilled chicken breast','Red lentils cooked into basmati rice','Seasonal vegetables','Garlic-herb sauce'],tagline:'Lowest price'},
+{id:'value',lentil:true,name:'Value Chicken Bowl',price:2.5,p:62,kcal:710,c:74,f:15,fib:8,sug:3,na:470,left:5,parts:['chicken','rice','green','rice'],ing:['200 g grilled chicken breast','Red lentils cooked into basmati rice','Seasonal vegetables','Garlic-herb sauce'],tagline:'Best for students'},
+{id:'mini',name:'Mini Chicken Bowl',price:2.0,p:47,kcal:580,c:52,f:18,fib:3,sug:2,na:510,left:6,parts:['chicken','rice','egg','green'],ing:['150 g grilled chicken breast','1 whole egg','Basmati rice','Seasonal vegetables','Garlic-herb sauce'],tagline:'Lowest price'},
 {id:'wrap',name:'Chicken Protein Wrap',price:3.2,p:74,kcal:850,c:68,f:24,fib:16,sug:9,na:1050,left:6,parts:['wrap','chicken','green','yog'],ing:['230 g grilled chicken breast','Two wholewheat tortillas','Chickpea hummus and Greek yogurt sauce','Lettuce, tomato, cucumber'],tagline:'Eat on the go'},
-{id:'tuna',name:'Tuna Protein Pasta',price:3.2,p:69,kcal:790,c:85,f:15,fib:8,sug:5,na:620,left:3,parts:['pasta','tuna','green','yog'],ing:['60 g tuna and 150 g grilled chicken','Pasta','Tomato and red lentil sauce','Peppers and sweetcorn'],tagline:'Pasta day'},
-{id:'power',name:'Chicken Power Bowl',price:3.5,p:88,kcal:880,c:83,f:17,fib:8,sug:4,na:540,left:6,parts:['chicken','chicken','rice','green'],ing:['300 g grilled chicken breast','Basmati rice with red lentils','Greek yogurt sauce','Seasonal vegetables'],tagline:'Best protein per BHD'},
+{id:'tuna',name:'Tuna Protein Pasta',price:3.2,p:69,kcal:720,c:69,f:15,fib:5,sug:4,na:640,left:3,parts:['pasta','tuna','green','yog'],ing:['60 g tuna and 180 g grilled chicken','Pasta','Tomato sauce','Peppers and sweetcorn'],tagline:'Pasta day'},
+{id:'power',lentil:true,name:'Chicken Power Bowl',price:3.5,p:88,kcal:880,c:83,f:17,fib:8,sug:4,na:540,left:6,parts:['chicken','chicken','rice','green'],ing:['300 g grilled chicken breast','Basmati rice with red lentils','Greek yogurt sauce','Seasonal vegetables'],tagline:'Best protein per BHD'},
 {id:'shake',name:'Chocolate Protein Shake (bottle)',price:1.2,p:32,kcal:205,c:15,f:2,fib:1,sug:13,na:200,left:8,parts:['beef','yog','beef','yog'],ing:['Ready-to-drink, sealed 330 ml bottle from a licensed supplier','Milk protein and whey','Skimmed milk, cocoa'],tagline:'Add-on drink',drink:true},
-{id:'grill',name:'Mixed Grill Beast Bowl',price:3.9,p:96,kcal:1010,c:74,f:31,fib:8,sug:3,na:690,left:2,parts:['beef','chicken','egg','rice'],ing:['120 g lean beef','180 g grilled chicken breast','2 whole eggs','Rice with red lentils and vegetables'],tagline:'Heavy training days'}];
+{id:'grill',name:'Mixed Grill Beast Bowl',price:3.9,p:96,kcal:910,c:54,f:31,fib:3,sug:2,na:720,left:2,parts:['beef','chicken','egg','rice'],ing:['120 g lean beef','220 g grilled chicken breast','2 whole eggs','Rice and vegetables'],tagline:'Heavy training days'}];
 let S=window.claude?.hot?.data||{};
 let state={sort:S.sort||'pro',cart:S.cart||{},view:S.view||null,payMethod:S.payMethod||'apple',order:S.order||null};
 window.claude?.hot?.snapshot?.(()=>state);
@@ -128,7 +129,7 @@ const bhd=n=>'BHD '+n.toFixed(3);
 const bowl=m=>{const seg=m.parts.map((k,i)=>{const a=i*Math.PI/2-Math.PI/4,b=a+Math.PI/2,r=36,x1=48+r*Math.cos(a),y1=48+r*Math.sin(a),x2=48+r*Math.cos(b),y2=48+r*Math.sin(b);return `<path d="M48 48L${x1.toFixed(1)} ${y1.toFixed(1)}A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}Z" fill="${C[k]}" stroke="#0b3d4f" stroke-width="1"/>`}).join('');return `<svg viewBox="0 0 96 96" aria-hidden="true"><rect x="4" y="4" width="88" height="88" rx="18" fill="#0b3d4f"/>${seg}<circle cx="48" cy="48" r="36" fill="none" stroke="#fff" stroke-width="3"/></svg>`};
 function sorted(){const a=[...meals];if(state.sort==='pro')a.sort((x,y)=>y.p-x.p);if(state.sort==='val')a.sort((x,y)=>y.p/y.price-x.p/x.price);if(state.sort==='price')a.sort((x,y)=>x.price-y.price);return a}
 function render(){
- $('menu').innerHTML=sorted().map(m=>`<button class="meal" data-id="${m.id}" aria-label="${m.name}, ${m.p} grams protein, ${bhd(m.price)}">${bowl(m)}<div><h3>${m.name}</h3><div class="row"><span class="pro">${m.p} g <small>protein</small></span><span class="price">${bhd(m.price)}</span></div><div class="row"><span class="left">${m.kcal} kcal · C ${m.c} g · F ${m.f} g · fibre ${m.fib} g</span><span class="tag">${state.cart[m.id]?state.cart[m.id]+' in cart':m.left+' left'}</span></div></div></button>`).join('');
+ $('menu').innerHTML=sorted().map(m=>`<button class="meal" data-id="${m.id}" aria-label="${m.name}, ${m.p} grams protein, ${bhd(m.price)}">${bowl(m)}<div><h3>${m.name}</h3>${m.drink?'':`<span class="lt${m.lentil?'':' free'}">${m.lentil?'Contains lentils':'Lentil-free'}</span>`}<div class="row"><span class="pro">${m.p} g <small>protein</small></span><span class="price">${bhd(m.price)}</span></div><div class="row"><span class="left">${m.kcal} kcal · C ${m.c} g · F ${m.f} g · fibre ${m.fib} g</span><span class="tag">${state.cart[m.id]?state.cart[m.id]+' in cart':m.left+' left'}</span></div></div></button>`).join('');
  for(const k of ['pro','val','price'])$('s-'+k).setAttribute('aria-pressed',state.sort===k);
  $('stock').textContent=meals.reduce((s,m)=>s+m.left,0);
  const n=Object.values(state.cart).reduce((a,b)=>a+b,0),t=total();
@@ -144,7 +145,7 @@ function sheet(){
  if(!state.view){sh.classList.remove('on');return}
  sh.classList.add('on');
  if(state.view.startsWith('meal:')){const m=meals.find(x=>x.id===state.view.slice(5)),q=state.cart[m.id]||0;
-  p.innerHTML=`<button class="ghost back" id="back1">← Back to menu</button><span class="tag">${m.tagline}</span><h2>${m.name}</h2><div class="price">${bhd(m.price)}</div>
+  p.innerHTML=`<button class="ghost back" id="back1">← Back to menu</button><span class="tag">${m.tagline}</span><h2>${m.name}</h2>${m.drink?'':`<span class="lt${m.lentil?'':' free'}">${m.lentil?'Contains lentils':'Lentil-free'}</span>`}<div class="price">${bhd(m.price)}</div>
   <div class="macros"><div><b>${m.p} g</b>protein</div><div><b>${m.kcal}</b>kcal</div><div><b>${m.c} g</b>carbs</div><div><b>${m.f} g</b>fat</div></div>
   <table class="nut"><caption>Nutrition per ${m.drink?'bottle':'meal'}</caption>${[['Energy',m.kcal+' kcal'],['Protein',m.p+' g'],['Carbohydrates',m.c+' g'],['of which sugars',m.sug+' g'],['Fibre',m.fib+' g'],['Fat',m.f+' g'],['Sodium',m.na+' mg']].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>
   <p class="note" style="margin-top:0">${m.drink?'Sealed bottle, kept chilled in the fridge. Do not heat.':'Eat cold or heat for 90 seconds in the microwave beside the fridge.'}</p>
